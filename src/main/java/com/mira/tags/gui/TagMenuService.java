@@ -41,6 +41,7 @@ public final class TagMenuService {
         tagService.applyActive(player);
 
         List<TagDefinition> visible = registry.enabledTags().stream()
+                .filter(tag -> !tag.id().startsWith("custom_") || registry.customOwnedBy(tag.id(), player.getUniqueId()))
                 .filter(tag -> !plugin.hideLockedTags() || tagService.owns(player, tag))
                 .toList();
         int pages = Math.max(1, (int) Math.ceil(visible.size() / (double) PAGE_SIZE));

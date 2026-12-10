@@ -116,3 +116,6 @@ This removes repeated LuckPerms command spam while keeping timed-tag cleanup and
 - **Required:** MiraCore, LuckPerms; matching Paper version and Java runtime.
 - **Optional integrations:** MiraCosmetics.
 - Back up plugin data, remove old JARs, and restart after installing the appropriate release.
+
+## Custom Tag Vouchers
+With the matching ValkyriaItems build, right-click a signed Custom Tag Voucher to design one personal tag. The creator supports private text entry, standard colours, HEX, gradients, bold, italic, underline, and bracket selection with a preview. Confirm to persist the definition and direct LuckPerms permission before consumption. Cancel keeps the voucher. Personal tags are visible to their creator in `/tags`; staff can remove definitions with existing `/mtags delete <id>`. Add prohibited terms to `custom-tags.blacklist` in config.yml. Voucher receipts are retained in tags.yml; preserve them across resets.

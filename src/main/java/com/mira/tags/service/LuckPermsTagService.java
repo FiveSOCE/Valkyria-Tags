@@ -96,6 +96,7 @@ public final class LuckPermsTagService {
     }
 
     public boolean owns(Player player, TagDefinition tag) {
+        if (tag.id().startsWith("custom_") && !registry.customOwnedBy(tag.id(), player.getUniqueId())) return false;
         return tag.defaultUnlocked()
                 || (!tag.permission().isBlank() && player.hasPermission(tag.permission()));
     }

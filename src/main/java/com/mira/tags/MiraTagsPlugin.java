@@ -30,6 +30,7 @@ public class MiraTagsPlugin extends JavaPlugin {
     private TagCreationService creation;
     private MilestoneTagService milestones;
     private MiraTagsApi api;
+    private com.mira.tags.service.CustomTagCreator customTags;
 
     @Override
     public void onEnable() {
@@ -43,6 +44,8 @@ public class MiraTagsPlugin extends JavaPlugin {
         tagService = new LuckPermsTagService(this, registry, playerData);
         menus = new TagMenuService(this, registry, playerData, tagService);
         creation = new TagCreationService(this, core, registry);
+        customTags = new com.mira.tags.service.CustomTagCreator(this, registry, tagService);
+        getServer().getPluginManager().registerEvents(customTags, this);
         milestones = new MilestoneTagService(this, core, registry, playerData, tagService);
         api = new MiraTagsApiImpl(this, registry, playerData, tagService);
 
@@ -93,6 +96,10 @@ public class MiraTagsPlugin extends JavaPlugin {
         registry.reload();
         playerData.reload();
         tagService.refreshAll();
+    }
+
+    public void beginCustomTag(org.bukkit.entity.Player player, java.util.UUID issue, java.util.function.BooleanSupplier valid, java.util.function.BooleanSupplier consume) {
+        customTags.begin(player, issue, valid, consume);
     }
 
     public void syncLuckPermsDefinitions() {
