@@ -174,7 +174,7 @@ public final class LuckPermsTagService {
 
         return user.getNodes(NodeType.SUFFIX).stream().anyMatch(node ->
                 node.getPriority() == 0
-                        && (raw.equals(node.getMetaValue()) || translated.equals(node.getMetaValue())));
+                        && translated.equals(node.getMetaValue()));
     }
 
     private boolean dispatchSuffixCommand(Player player, TagDefinition tag) {
@@ -182,7 +182,7 @@ public final class LuckPermsTagService {
         if (suffix == null || suffix.isBlank()) return false;
         User user = luckPerms.getUserManager().getUser(player.getUniqueId());
         if (user == null) return false;
-        user.data().add(SuffixNode.builder(suffix, 0).build());
+        user.data().add(SuffixNode.builder(Text.section(suffix), 0).build());
         try {
             luckPerms.getUserManager().saveUser(user).join();
             return true;
@@ -209,6 +209,6 @@ public final class LuckPermsTagService {
         if (value == null) return false;
 
         return registry.enabledTags().stream().anyMatch(tag ->
-                value.equals(tag.suffix()) || value.equals(Text.section(tag.suffix())));
+                value.equals(tag.suffix()) || value.equals(Text.section(tag.suffix())) || value.equals(Text.legacySection(tag.suffix())));
     }
 }

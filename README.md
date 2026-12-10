@@ -119,3 +119,6 @@ This removes repeated LuckPerms command spam while keeping timed-tag cleanup and
 
 ## Custom Tag Vouchers
 With the matching ValkyriaItems build, right-click a signed Custom Tag Voucher to design one personal tag. The creator supports private text entry, standard colours, HEX, gradients, bold, italic, underline, and bracket selection with a preview. Confirm to persist the definition and direct LuckPerms permission before consumption. Cancel keeps the voucher. Personal tags are visible to their creator in `/tags`; staff can remove definitions with existing `/mtags delete <id>`. Add prohibited terms to `custom-tags.blacklist` in config.yml. Voucher receipts are retained in tags.yml; preserve them across resets.
+
+## Custom tag HEX rendering fix
+LuckPerms suffix nodes now receive section-sign legacy formatting with full RGB precision rather than literal ampersand codes. Active selections reconcile old raw suffix nodes automatically on join/refresh; no new voucher or change to saved definitions/receipts is needed. Existing plain legacy tags continue to use the same priority and ownership. Live chat formatter testing remains required.

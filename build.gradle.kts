@@ -43,6 +43,7 @@ dependencies {
     compileOnly(files(miraCoreJar))
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("net.kyori:adventure-text-serializer-legacy:4.25.0")
 }
 
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(compileJavaVersion.get())) }
